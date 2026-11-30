@@ -1,16 +1,24 @@
-# React + Vite
+# Dgh-Zero Hybrid — Adversarial AI Auditor (#BuildHybridAI)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Live Demo:** https://web.app
 
-Currently, two official plugins are available:
+**Dgh-Zero Hybrid** is a web-based adversarial idea, code, and fact-checking stress-tester built with **Firebase AI Logic**, **Chrome Built-in AI (Gemini Nano)**, **Cloud Gemini (`gemini-3.5-flash-lite`)**, **Cloud Firestore**, and **Firebase App Check**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- **Hybrid Inference Routing:**
+  - **Prefer On-Device (`InferenceMode.PREFER_ON_DEVICE`):** Runs locally via Chrome Built-in AI (Gemini Nano) for privacy-first, zero-cost local inference with automatic cloud fallback.
+  - **Deep Cloud Audit (`InferenceMode.PREFER_IN_CLOUD`):** Routes complex multi-step reasoning to Cloud Gemini for fast, deep adversarial critiques.
+- **Adversarial Stress-Testing:** Evaluates startup pitches, security/code snippets, and factual claims with structured weak-point breakdowns and confidence scores.
+- **Real-Time Telemetry & Persistence:** Displays active inference route (`on_device` vs `cloud`), response latency, and persists recent audits in **Cloud Firestore**.
+- **Security:** Protected with **Firebase App Check (reCAPTCHA Enterprise)**.
 
-## React Compiler
+## Tech Stack
+- **Frontend:** React + Vite
+- **AI SDK:** Firebase AI Logic (`firebase/ai`) — Gemini Nano + Gemini Cloud
+- **Backend & Hosting:** Firebase Hosting, Cloud Firestore, Firebase App Check
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run Locally
+```bash
+npm install
+npm run dev
+```
